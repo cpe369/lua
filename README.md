@@ -1,3 +1,132 @@
+## TPM Console setup and configuration
+
+
+## Requirements
+
+- X-Plane 12
+- The [FlyWithLua](https://forums.x-plane.org/files/file/82888-flywithlua-ng-next-generation-plus-edition-for-x-plane-11-12-win-lin-mac/) plugin
+
+
+## Installation
+> Connect Controllers, install FlywithLua plugin, Lua scripts, joystick config files prior to launching X-Plane
+
+# Connect Controllers to computer.
+
+
+>## **Optional Step**
+> - Verify controllers are connected by pressing the windows key and typing usb in the search bar. 
+> ![alt text](<img/USB_Start Menu.png>)
+> - Click on Set up USB game controllers The controllers will show up in the dialog. 
+> ![alt text](img/GameControllersDialog.png)
+> - Select a device and click properties 
+> ![[GameControllersProperties.png]]
+> - Individual Axes and buttons can be tested.
+
+
+# Install Fly with Lua plugin
+
+> Lua scripts are required to map joysticks controls to simulator varibles that are not available by default. They are also needed to sync flap and trim indication servos.  By default the servos are driven by the controller independently until the script is started.    
+
+Download zip file from here:
+[https://forums.x-plane.org/files/file/82888-flywithlua-ng-next-generation-plus-edition-for-x-plane-11-12-win-lin-mac/](https://forums.x-plane.org/files/file/82888-flywithlua-ng-next-generation-plus-edition-for-x-plane-11-12-win-lin-mac/)
+
+![alt text](img/FlywithLuaSite.png)
+
+Unzip downloaded file to C:\Program Files (x86)\Steam\steamapps\common\X-Plane 12\Resources\plugins
+
+> Your path to X-Plane may different depending on orginal installation path
+
+![alt text](img/XplanePluginDirectory.png)
+
+# Install Lua Scripts
+
+Go to the scripts folder in the FlywithLua directory
+
+![[ScriptDirectory.png]]
+
+Download the following lua files and place into the scripts directory
+
+[c172_fuel_selector.lua](lua_scripts/c172_fuel_selector.lua)
+
+[c172_panel_sync.lua](lua_scripts/c172_panel_sync.lua)
+
+[trim_indicator_hid.lua](lua_scripts/trim_indicator_hid.lua)
+
+
+# Joystick Configuration
+> *.joy files are a default configuration file.  Due to the way that individual computers map axes and buttons they do not always line up as intended. Adding these files are not required but if they line up it will simplify axis and button assignment. We will verify in the next step
+
+Download the folowing joystick configuration files and place into C:\Program Files (x86)\Steam\steamapps\common\X-Plane 12\Resources\joystick configs.
+
+[ThreeHoundsDesign_Cessna_TPM.joy](Joystick_Config/ThreeHoundsDesign_Cessna_TPM.joy)
+
+[ThreeHoundsDesign_Trim.joy](Joystick_Config/ThreeHoundsDesign_Trim.joy)
+
+[ThreeHoundsDesign_Fuel_Selector.joy](Joystick_Config/ThreeHoundsDesign_Fuel_Selector.joy)
+
+# Verify Setup
+
+Launch X-Plane or reload FlyWithLua scripts if already running.
+
+## TPM Console
+
+> Simulator limitations
+> X-plane does not allow you to create new axis names. The Lua script maps the light control variables to preexisting names. The C172 does not have cowl flaps so those were used. This may need to be adjusted for other aircraft 
+
+
+|  AXES  | X-Plane Assignment | Variable          |
+| ------ | ------------------ | ----------------- |
+| AXIS 0 | Cowl flaps 4       | Radio light       |
+| AXIS 1 | Cowl flaps 3       | Panel light       |
+| AXIS 2 | Cowl flaps 1       | Glareshield Light |
+| AXIS 3 | Cowl flaps 2       | Pedestal Light    |
+| AXIS 4 | Mixture 1          |                   |
+| AXIS 5 | Prop 1             |                   |
+| AXIS 6 | Throttle           |                   |
+
+
+| Button | Variable               |
+| ------ | ---------------------- |
+| Btn0   | Flaps retract fully    |
+| Btn1   | Flaps 1st detent       |
+| Btn2   | Flaps 2nd detent       |
+| Btn3   | Flaps extend fully     |
+| Btn4   | C172 Cabin Air Off     |
+| Btn5   | C172 Cabin Heat Off    |
+| Btn6   | Alt Static Air Off     |
+| Btn7   | C172 Carb Heat Off     |
+| Btn8   | C172 Cabin Air On      |
+| Btn9   | C172 Cabin Heat On     |
+| Btn10  | C172 Alt Static Air On |
+| Btn11  | C172 Carb Heat On      |
+
+
+## Trim
+
+|        | X-Plane Assignment |
+| ------ | ------------------ |
+| AXIS 0 | Elevator Trim      |
+
+## Fuel Selector
+
+| Button | Variable        |
+| ------ | --------------- |
+| Btn0   | C172 Fuel Right |
+| Btn1   | C172 Fuel Both  |
+| Btn2   | C172 Fuel Left  |
+| Btn3   | C172 Fuel ON    |
+| Btn4   | C172 Fuel OFF   |
+
+
+>Pulling the red fuel shutoff knob with your mouse in X-Plane's default Cessna 172 triggers sim/starters/shut_down, which cuts fuel, turns the ignition key/magnetos to OFF, pulls mixture to cutoff and shutting off the fuel valve at the same time. So clicking it acts as a single-click emergency/quick engine shutdown. The lua script button assignment only cuts fuel. The control in the game will not animate. 
+
+### !End of Setup and Installation
+
+---
+
+
+> # Detailed Script Behavior 
+
 # C172 X-Plane Lua Scripts
 
 FlyWithLua scripts for synchronizing X-Plane 12 Cessna 172 controls with custom USB HID hardware and joystick panel controls.
@@ -66,33 +195,7 @@ Mirrors X-Plane's elevator trim position to a servo or trim indicator over raw U
 
 The script sends the elevator trim value as a little-endian IEEE 754 float between `-1.0` and `1.0`. The trim report starts with report ID `0x00`, command `0x01`, and four float bytes. The remaining bytes are padded with zeroes.
 
-## Requirements
 
-- X-Plane 12
-- The [FlyWithLua](https://forums.x-plane.org/files/file/82888-flywithlua-ng-next-generation-plus-edition-for-x-plane-11-12-win-lin-mac/) plugin
-- Lua/FlyWithLua support for HID functions
-
-Some of FlyWithLua's HID helpers may only be available in the NG version. Use the FlyWithLua log to troubleshoot device discovery.
-
-## Installation
-
-1. Install and enable FlyWithLua.
-   - download [FlyWithLua](https://forums.x-plane.org/files/file/82888-flywithlua-ng-next-generation-plus-edition-for-x-plane-11-12-win-lin-mac/) plugin
-   - extract zip file into
-
-   ```text
-   X-Plane 12\Resources\plugins\
-   ```
-
-2. Copy the `.lua` files from this repository into:
-
-   ```text
-   X-Plane 12\Resources\plugins\FlyWithLua\Scripts\
-   ```
-
-3. Connect the configured HID devices.
-4. Restart X-Plane or reload FlyWithLua scripts.
-5. Load the C172 aircraft and confirm the scripts appear in the FlyWithLua log.
 
 ## Configuration
 
