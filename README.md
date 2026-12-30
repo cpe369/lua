@@ -1,5 +1,20 @@
 ## TPM Console setup and configuration
 
+## Assembly
+
+1. Remove back of trim unit
+
+![alt text](img/Assembly1.jpg)
+
+2. slide onto fuel selector
+
+![alt text](img/Assembly2.jpg)
+
+3. slide TPM Console on to trim
+
+![alt text](img/Assembly3.jpg)
+
+4. reattach Trim back
 
 ## Requirements
 
